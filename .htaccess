@@ -1,0 +1,13 @@
+Options -Indexes
+
+# Redirige toutes les requêtes vers index.php si le fichier n'existe pas
+RewriteEngine On
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^(.*)$ index.php [L,QSA]
+
+# Sécurité : bloquer l'accès direct aux fichiers sensibles
+<FilesMatch "(config\.php|\.env)$">
+    Order Allow,Deny
+    Deny from all
+</FilesMatch>
